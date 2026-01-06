@@ -30,3 +30,4 @@ desktop.ini
 *.egg-info/
 dist/
 build/
+myDataBase.db

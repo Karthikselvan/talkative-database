@@ -1,18 +1,35 @@
 from langchain_community.utilities import SQLDatabase
-from langchain import hub
+from langchainhub import Client
 from typing import TypedDict
 import os
 from typing_extensions import Annotated
 from langgraph.graph import START, StateGraph
 from langchain_community.tools.sql_database.tool import QuerySQLDatabaseTool
 from query_engine.model import init_llm
-from langchain.prompts import PromptTemplate
-from langchain.agents.agent_toolkits import SQLDatabaseToolkit
+from langchain_core.prompts import PromptTemplate
+from langchain_community.agent_toolkits import SQLDatabaseToolkit
 from data_sources.db_connections import get_database_configs
 from PIL import Image
 llm = init_llm()
+# hub = Client() # Network dependent, skipping
+# prompt_template = hub.pull("langchain-ai/sql-query-system-prompt")
 
-prompt_template = hub.pull("langchain-ai/sql-query-system-prompt")
+# Local fallback prompt to avoid SSLError/Network issues
+prompt_template = PromptTemplate.from_template(
+    """Given an input question, create a syntactically correct {dialect} query to run.
+    Unless the user specifies a specific number of examples they wish to obtain, always limit your query to at most {top_k} results.
+    You can order the results by a relevant column to return the most interesting examples in the database.
+    
+    Never query for all the columns from a specific table, only ask for a the few relevant columns given the question.
+    
+    Pay attention to use only the column names that you can see in the schema description. Be careful to not query for columns that do not exist.
+    Also, pay attention to which column is in which table.
+    
+    Only use the following tables:
+    {table_info}
+    
+    Question: {input}"""
+)
 
 # Connect to the SQLite database
 class State(TypedDict):

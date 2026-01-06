@@ -1,5 +1,5 @@
 import streamlit as st
-from langchain.prompts import PromptTemplate
+from langchain_core.prompts import PromptTemplate
 from query_engine.sql_query_graph import answer_question  # Custom graph you built
 
 # --- Custom CSS ---
