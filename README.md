@@ -37,10 +37,8 @@
 
 ## Configuration
 
-1.  **Create a `.env` file** in the project root:
-    ```bash
-    touch .env  # or manually create it
-    ```
+1.  **Configure the `.env` file**:
+    The project includes a `.env` file with placeholder values. Open it and add your actual keys.
 
 2.  **Add your OpenAI API Key:**
     Open the `.env` file and add the following line:
